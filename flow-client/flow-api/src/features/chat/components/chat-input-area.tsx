@@ -3,7 +3,6 @@
  */
 import { InputGroup, InputGroupInput } from '@/components/ui/input-group';
 import { Button } from '@/components/ui/button';
-import { CardFooter } from '@/components/ui/card';
 
 /**
  * Hooks

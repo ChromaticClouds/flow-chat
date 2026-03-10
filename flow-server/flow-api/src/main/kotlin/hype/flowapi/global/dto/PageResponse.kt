@@ -1,5 +1,6 @@
 package hype.flowapi.global.dto
 
+import com.fasterxml.jackson.annotation.JsonProperty
 import org.springframework.data.domain.Page
 
 data class PageResponse<T>(
@@ -7,8 +8,8 @@ data class PageResponse<T>(
     val number: Int,
     val size: Int,
     val totalElements: Long,
-    val isLast: Boolean,
-    val isFirst: Boolean
+    @JsonProperty("isLast") val isLast: Boolean,
+    @JsonProperty("isFirst") val isFirst: Boolean
 ) {
     companion object {
         fun <T : Any> from(page: Page<T>): PageResponse<T> {

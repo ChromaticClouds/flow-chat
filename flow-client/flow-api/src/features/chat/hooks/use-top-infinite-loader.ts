@@ -1,58 +1,38 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 type TopInfiniteLoaderType = {
   enabled: boolean;
   onLoadMore: () => void;
-  hasMore: boolean;
-  isLoading: boolean;
-  root: Element | null;
+  hasNextPage: boolean;
+  isFetchingNextPage: boolean;
+  containerRef: React.RefObject<HTMLDivElement | null>;
 };
 
 export const useTopInfiniteLoader = ({
   enabled,
   onLoadMore,
-  hasMore,
-  isLoading,
-  root,
+  hasNextPage,
+  isFetchingNextPage,
+  containerRef,
 }: TopInfiniteLoaderType) => {
-  const topRef = useRef<HTMLDivElement | null>(null);
+  const observerRef = useRef<HTMLDivElement | null>(null);
 
-  const latest = useRef({ onLoadMore, hasMore, isLoading });
-  
-  useEffect(() => {
-    latest.current = { onLoadMore, hasMore, isLoading };
-  }, [onLoadMore, hasMore, isLoading]);
+  useLayoutEffect(() => {
+    const element = observerRef.current;
+    const root = containerRef.current;
 
-  const lockRef = useRef(false);
+    const options = { root, rootMargin: '0px', threshold: 0 };
 
-  useEffect(() => {
-    if (!isLoading) lockRef.current = false;
-  }, [isLoading]);
+    if (!enabled || !root || !element) return;
 
-  useEffect(() => {
-    if (!enabled) return;
-    if (!root) return;
-    const element = topRef.current;
-    if (!element) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry?.isIntersecting) return;
-
-        const { hasMore, isLoading, onLoadMore } = latest.current;
-        if (!hasMore || isLoading) return;
-        if (lockRef.current) return;
-
-        lockRef.current = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting && hasNextPage && !isFetchingNextPage)
         onLoadMore();
-      },
-      { root, rootMargin: '200px', threshold: 0 },
-    );
+    }, options);
 
-    io.observe(element);
-    return () => io.disconnect();
-  }, [enabled, root]);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [enabled, hasNextPage, isFetchingNextPage, onLoadMore, containerRef]);
 
-  return { topRef };
+  return { observerRef };
 };
