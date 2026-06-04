@@ -8,7 +8,6 @@ export const WebSocketProvider = ({ children }: React.PropsWithChildren) => {
   const [isConnected, setIsConnected] = useState(false);
 
   const accessToken = useAuthStore((s) => s.accessToken);
-  const effectiveIsConnected = accessToken ? isConnected : false;
 
   const client = useMemo(() => {
     return new Client({
@@ -27,8 +26,14 @@ export const WebSocketProvider = ({ children }: React.PropsWithChildren) => {
     });
   }, [accessToken]);
 
+  const effectiveIsConnected = accessToken
+    ? isConnected && client.connected
+    : false;
+
   // 소켓 연결과 같은 비동기 작업은 useEffect 내부에서 실행
   useEffect(() => {
+    setIsConnected(false);
+
     if (!accessToken) return;
 
     client.activate();
