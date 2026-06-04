@@ -1,5 +1,6 @@
 package hype.flowapi.features.chat.controller
 
+import hype.flowapi.features.chat.dto.ChatMessagePayload
 import hype.flowapi.features.chat.entity.Chat
 import hype.flowapi.features.chat.service.ChatService
 import hype.flowapi.global.dto.PageResponse
@@ -23,9 +24,9 @@ class ChatRestController(
     @GetMapping("/rooms/{roomId}/messages")
     fun getMessages(
         @PathVariable roomId: String,
-        @PageableDefault(size = 100, sort = ["sentAt"], direction = Sort.Direction.ASC)
+        @PageableDefault(size = 20, sort = ["sentAt"], direction = Sort.Direction.DESC)
         pageable: Pageable
-    ): ResponseEntity<PageResponse<Chat>> {
+    ): ResponseEntity<PageResponse<ChatMessagePayload>> {
         return ResponseEntity.ok(
             PageResponse.from(chatService.getMessages(roomId, pageable))
         )

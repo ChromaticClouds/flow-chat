@@ -32,7 +32,7 @@ export const AuthFormContainer = ({ children }: React.PropsWithChildren) => {
             </div>
           </CardHeader>
           <CardContent>{children}</CardContent>
-          <CardFooter className="border-none bg-background flex flex-col gap-6">
+          <CardFooter className="bg-card border-none flex flex-col gap-6">
             <Button
               className="w-full h-10 rounded-full"
               type="submit"

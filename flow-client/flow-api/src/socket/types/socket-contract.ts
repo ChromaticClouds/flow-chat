@@ -1,3 +1,5 @@
+import type { ChatUserSummary } from "@/features/chat/types";
+
 export type CommandMap = {
   chat: {
     send: { roomId: string, content: string; };
@@ -9,10 +11,10 @@ export type EventMap = {
   chat: {
     message: {
       id: string;
-      userId: string;
       roomId: string
       content: string;
       sentAt: string;
+      user: ChatUserSummary
     };
     typing: { roomId: string; userId: string; isTyping: boolean };
   };

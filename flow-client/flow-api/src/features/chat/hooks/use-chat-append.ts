@@ -14,7 +14,7 @@ import { useCallback } from 'react';
  */
 import type { InfiniteData } from '@tanstack/react-query';
 import type { EventPayload } from '@/socket/types/socket-routes';
-import type { ChatMessage } from '@/features/chat/types/chat-message';
+import type { ChatMessage } from '@/features/chat/types';
 import type { PageResponse } from '@/types';
 
 type ChatPage = PageResponse<ChatMessage>;
@@ -37,18 +37,17 @@ export const useChatAppend = (roomId?: string) => {
           );
           if (exists) return prev;
 
-          const lastIndex = prev.pages.length - 1;
-          const lastPage = prev.pages[lastIndex];
+          const firstPage = prev.pages[0];
 
-          const nextLast: ChatPage = {
-            ...lastPage,
-            content: [...lastPage.content, payload],
-            totalElements: lastPage.totalElements + 1,
+          const nextFirst: ChatPage = {
+            ...firstPage,
+            content: [payload, ...firstPage.content],
+            totalElements: firstPage.totalElements + 1,
           };
 
           return {
             ...prev,
-            pages: prev.pages.map((p, i) => (i === lastIndex ? nextLast : p)),
+            pages: prev.pages.map((p, i) => (i === 0 ? nextFirst : p)),
           };
         },
       );

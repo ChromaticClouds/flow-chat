@@ -18,6 +18,7 @@ class ChatSocketController(
     private val template: SimpMessagingTemplate,
     private val chatService: ChatService,
 ) {
+
     @MessageMapping("/chat.send")
     fun sendMessage(
         message: ChatCommand,
