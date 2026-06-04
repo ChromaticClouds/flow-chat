@@ -2,7 +2,7 @@ import { FieldGroup } from '@/components/ui/field';
 
 import { useLoginForm } from '@/features/auth/hooks/use-login-form';
 import { useRegisterForm } from '@/features/auth/hooks/use-register-form';
-import { useAuthContext } from '@/features/auth/providers/auth-provider';
+import { useAuthContext } from '@/features/auth/providers/auth-context';
 
 const LoginForm = () => {
   const { cta } = useAuthContext();
