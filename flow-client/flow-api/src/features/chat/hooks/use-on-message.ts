@@ -33,6 +33,6 @@ export const useOnMessage = ({
       isAppendingRef.current = true;
       append(payload);
     },
-    [append, containerRef, shouldScrollToBottomRef],
+    [append, containerRef, isAppendingRef, shouldScrollToBottomRef],
   );
 };

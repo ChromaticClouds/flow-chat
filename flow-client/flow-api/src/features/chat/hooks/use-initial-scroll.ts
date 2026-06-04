@@ -18,5 +18,5 @@ export const useInitialScroll = ({
 
     element.scrollTop = element.scrollHeight;
     didInitialScrollRef.current = true;
-  }, [itemsCount]);
+  }, [containerRef, itemsCount]);
 };

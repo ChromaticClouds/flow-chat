@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useWebSocket } from '@/app/providers/web-socket-provider';
+import { useWebSocket } from '@/app/providers/web-socket-context';
 import { createSocketApi } from '@/socket/api/create-socket-api';
 
 export const useSocketApi = () => {

@@ -14,7 +14,7 @@ import {
 /**
  * Hooks
  */
-import { useAuthContext } from '@/features/auth/providers/auth-provider';
+import { useAuthContext } from '@/features/auth/providers/auth-context';
 import { useNavigate } from 'react-router-dom';
 
 export const AuthFormContainer = ({ children }: React.PropsWithChildren) => {

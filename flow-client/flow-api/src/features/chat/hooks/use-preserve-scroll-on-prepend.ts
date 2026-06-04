@@ -46,7 +46,7 @@ export const usePreserveScrollOnPrepend = ({
     element.scrollTop = delta;
 
     isPrependingRef.current = false;
-  }, [itemsCount]);
+  }, [isPrependingRef, itemsCount]);
 
   return { containerRef, capture };
 };
