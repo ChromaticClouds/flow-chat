@@ -21,6 +21,9 @@ export default defineConfig({
   define: {
     global: 'globalThis'
   },
+  optimizeDeps: {
+    include: ['radix-ui', 'clsx', 'tailwind-merge']
+  },
   test: {
     projects: [{
       extends: true,
