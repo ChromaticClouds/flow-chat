@@ -23,7 +23,10 @@ export default defineConfig({
   },
   optimizeDeps: {
     include: [
+      '@hugeicons/core-free-icons',
+      '@hugeicons/react',
       '@tanstack/react-query',
+      'class-variance-authority',
       'clsx',
       'ky',
       'radix-ui',
