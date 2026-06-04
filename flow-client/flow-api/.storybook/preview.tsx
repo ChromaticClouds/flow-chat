@@ -1,6 +1,30 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ThemeProvider } from '../src/components/theme-provider';
+
 import type { Preview } from '@storybook/react-vite';
 
+import "../src/index.css";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
 const preview: Preview = {
+  decorators: [
+    (Story) => (
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider defaultTheme="system" storageKey="flow-app-theme">
+          <Story />
+        </ThemeProvider>
+      </QueryClientProvider>
+    ),
+  ],
+
   parameters: {
     controls: {
       matchers: {
