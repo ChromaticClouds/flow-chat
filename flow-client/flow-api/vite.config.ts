@@ -22,7 +22,14 @@ export default defineConfig({
     global: 'globalThis'
   },
   optimizeDeps: {
-    include: ['radix-ui', 'clsx', 'tailwind-merge']
+    include: [
+      '@tanstack/react-query',
+      'clsx',
+      'ky',
+      'radix-ui',
+      'tailwind-merge',
+      'zustand',
+    ]
   },
   test: {
     projects: [{
